@@ -14,6 +14,7 @@ use tokio::{
     net::UdpSocket,
     sync::{mpsc, oneshot},
 };
+use tracing::info;
 
 mod filter;
 mod recv;
@@ -131,6 +132,14 @@ impl Socket {
                 )
             }
         };
+
+        info!(
+            ?first_recv,
+            ?second_recv,
+            ?send_ipv4,
+            ?send_ipv6,
+            "Discv5 sockets successfully created"
+        );
 
         // spawn the recv handler
         let recv_config = RecvHandlerConfig {
